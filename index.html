@@ -1,10 +1,1307 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <title>Ideagram</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDEAGRAM | استودیو مهندسی نرم‌افزار، هوش مصنوعی، اپلیکیشن و سیستم‌های هوشمند</title>
+  <meta name="description" content="ایده‌گرام (ideagram.ir) — طراحی و برنامه‌نویسی حرفه‌ای اپلیکیشن موبایل، وب‌سایت، نرم‌افزارهای سازمانی، هوش مصنوعی و سیستم‌های مالی، فارکس و ارز دیجیتال با تمام زبان‌های مدرن." />
+  <meta name="keywords" content="ایده‌گرام, ideagram, برنامه‌نویسی, هوش مصنوعی, طراحی اپلیکیشن, طراحی سایت, نرم‌افزار سازمانی, فارکس, ارز دیجیتال, Python, Flutter, React, C#, Go, Rust, MQL5" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ideagram.ir/" />
+  <link rel="alternate" hreflang="fa" href="https://ideagram.ir/?lang=fa" />
+  <link rel="alternate" hreflang="ar" href="https://ideagram.ir/?lang=ar" />
+  <link rel="alternate" hreflang="en" href="https://ideagram.ir/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://ideagram.ir/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ideagram.ir/" />
+  <meta property="og:site_name" content="IDEAGRAM" />
+  <meta property="og:title" content="IDEAGRAM | استودیو نرم‌افزار، هوش مصنوعی، اپ و وب" />
+  <meta property="og:description" content="طراحی و برنامه‌نویسی خلاقانه سایت، اپلیکیشن موبایل، هوش مصنوعی، نرم‌افزارهای کاربردی و فین‌تک." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "IDEAGRAM",
+    "url": "https://ideagram.ir",
+    "email": "info@ideagram.ir",
+    "sameAs": ["https://t.me/ideagramir"],
+    "description": "Full-spectrum creative software engineering studio covering AI, Mobile Apps, Web Platforms, Enterprise Software, and FinTech/Forex/Crypto across all modern programming languages."
+  }
+  </script>
+
+  <!-- Expressive Handwritten & Chalk Fonts for ALL 3 Languages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Caveat:wght@600;700&family=Fredericka+the+Great&family=Lalezar&family=Marhey:wght@400;600;700&family=Patrick+Hand&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      --slate: #171B1D;
+      --chalk-white: #F4F1E8;
+      --chalk-muted: #C2BFB6;
+      --chalk-yellow: #F7DC79;
+      --chalk-mint: #89DFB4;
+      --chalk-coral: #F48E82;
+      --chalk-sky: #85CAF0;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--slate);
+      color: var(--chalk-white);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--slate);
+      padding-bottom: 6rem;
+    }
+
+    /* Expressive Handwritten Fonts in All 3 Languages */
+    body.lang-fa { font-family: 'Marhey', 'Vazirmatn', sans-serif; }
+    body.lang-fa .chalk-display { font-family: 'Lalezar', 'Marhey', cursive; letter-spacing: 0.01em; }
+    body.lang-fa .chalk-body { font-family: 'Vazirmatn', 'Marhey', sans-serif; }
+
+    body.lang-ar { font-family: 'Marhey', 'Cairo', sans-serif; }
+    body.lang-ar .chalk-display { font-family: 'Marhey', 'Cairo', cursive; }
+    body.lang-ar .chalk-body { font-family: 'Cairo', 'Marhey', sans-serif; }
+
+    body.lang-en { font-family: 'Patrick Hand', 'Caveat', sans-serif; font-size: 1.08rem; }
+    body.lang-en .chalk-display { font-family: 'Fredericka the Great', 'Caveat', cursive; }
+    body.lang-en .chalk-body { font-family: 'Patrick Hand', sans-serif; }
+
+    .chalk-brand { font-family: 'Fredericka the Great', 'Caveat', cursive; }
+
+    /* Authentic Dusty Slate Chalkboard Background */
+    #slateBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Always-On Freehand White Chalk & Physical Eraser Canvas */
+    #chalkDrawCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* Visual Felt-Eraser Following Mouse When Erasing */
+    #eraserCursor {
+      position: fixed;
+      width: 54px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #9A6B44 0%, #6E492A 52%, #2B2B2E 53%, #1A1A1D 100%);
+      border: 1.5px solid rgba(255, 240, 210, 0.55);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      z-index: 60;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      display: none;
+    }
+    body.mode-chalk { cursor: crosshair; }
+    body.mode-eraser { cursor: none; }
+    body.mode-chalk a, body.mode-chalk button, body.mode-chalk input, body.mode-chalk textarea,
+    body.mode-eraser a, body.mode-eraser button, body.mode-eraser input, body.mode-eraser textarea {
+      cursor: pointer;
+    }
+    body.mode-chalk input, body.mode-chalk textarea,
+    body.mode-eraser input, body.mode-eraser textarea {
+      cursor: text;
+    }
+
+    /* Seamless Chalk Illustration Blending */
+    .chalk-art-blend {
+      mix-blend-mode: screen;
+      filter: contrast(1.12) brightness(1.04);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Hand-Drawn Double Chalk Frame Card (خط دور متن و گرافیک جذاب) */
+    .chalk-card {
+      position: relative;
+      background: rgba(15, 19, 21, 0.48);
+      border: 2px solid rgba(244, 241, 232, 0.62);
+      border-radius: 26px 10px 24px 12px / 12px 24px 10px 26px;
+      box-shadow:
+        0 12px 30px -16px rgba(0, 0, 0, 0.68),
+        inset 0 0 0 4px rgba(15, 19, 21, 0.3),
+        inset 0 0 0 5px rgba(244, 241, 232, 0.14);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .chalk-card:hover {
+      border-color: var(--chalk-yellow);
+      transform: translateY(-3px);
+      box-shadow:
+        0 18px 36px -14px rgba(0, 0, 0, 0.72),
+        0 0 16px rgba(247, 220, 121, 0.14),
+        inset 0 0 0 4px rgba(15, 19, 21, 0.3),
+        inset 0 0 0 5px rgba(247, 220, 121, 0.22);
+    }
+
+    /* Decorative Chalk Title Outline Box */
+    .chalk-title-frame {
+      display: inline-block;
+      padding: 0.45rem 1.35rem;
+      border: 2px dashed rgba(247, 220, 121, 0.65);
+      border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
+      background: rgba(247, 220, 121, 0.05);
+    }
+
+    .chalk-divider {
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, rgba(244, 241, 232, 0.42) 12%, rgba(244, 241, 232, 0.68) 50%, rgba(244, 241, 232, 0.42) 88%, transparent);
+      border-radius: 999px;
+    }
+
+    .chalk-btn-mint {
+      background: rgba(137, 223, 180, 0.94);
+      color: #131817;
+      border: 2px solid #F4F1E8;
+      border-radius: 9999px;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.48);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .chalk-btn-mint:hover {
+      transform: translateY(-2px);
+      background: #9FEBC4;
+      box-shadow: 0 0 18px rgba(137, 223, 180, 0.4), 5px 5px 0 rgba(0, 0, 0, 0.52);
+    }
+    .chalk-btn-outline {
+      background: rgba(20, 23, 26, 0.68);
+      color: var(--chalk-white);
+      border: 2px solid var(--chalk-yellow);
+      border-radius: 9999px;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .chalk-btn-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(247, 220, 121, 0.14);
+    }
+
+    .pill-active {
+      background: var(--chalk-yellow) !important;
+      color: #15181A !important;
+      border-color: var(--chalk-yellow) !important;
+      font-weight: 800;
+    }
+
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background: currentColor;
+      vertical-align: -0.15em;
+      margin-inline-start: 3px;
+      animation: blinkCaret 0.85s step-end infinite;
+    }
+
+    /* Clean Slim Wooden Chalk Tray (1 White Chalk + Felt Eraser + Clear All) */
+    .chalk-tray {
+      background: linear-gradient(180deg, #5E3F27 0%, #3D2616 100%);
+      border: 1.5px solid #825A3B;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 235, 205, 0.28);
+    }
+    .white-chalk-btn {
+      background: linear-gradient(180deg, #FAF8F2 0%, #DCD7CB 100%);
+      color: #1A1D1F;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .white-chalk-btn:hover { transform: translateY(-2px); }
+    .white-chalk-btn.active-tool {
+      transform: translateY(-4px);
+      box-shadow: 0 0 0 2px #F7DC79, 0 8px 16px rgba(0, 0, 0, 0.6);
+    }
+    .felt-eraser {
+      background: linear-gradient(180deg, #9A6B44 0%, #6E492A 54%, #2B2B2E 55%, #1A1A1D 100%);
+      border: 1.5px solid rgba(255, 235, 205, 0.32);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .felt-eraser:hover { transform: translateY(-2px); }
+    .felt-eraser.active-tool {
+      transform: translateY(-4px);
+      box-shadow: 0 0 0 2px #F7DC79, 0 8px 16px rgba(0, 0, 0, 0.65);
+    }
+  </style>
 </head>
-<body>
-  <h1>به سایت ideagram.ir خوش آمدید!</h1>
+<body class="lang-fa mode-chalk antialiased selection:bg-amber-300/30 selection:text-amber-100">
+  <!-- Authentic Dusty Slate Chalkboard Background -->
+  <canvas id="slateBgCanvas"></canvas>
+
+  <!-- Always-On White Chalk Drawing & Physical Felt Eraser Layer -->
+  <canvas id="chalkDrawCanvas"></canvas>
+
+  <!-- Visual Felt-Eraser Following Mouse When Erasing -->
+  <div id="eraserCursor"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-2.5 rounded-full bg-[#131618]/95 border-2 border-[#89DFB4] text-[#F4F1E8] text-xs sm:text-sm font-bold shadow-2xl">
+    <i data-lucide="sparkles" class="w-4 h-4 text-[#F7DC79]"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP CHALK NAVIGATION -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#171B1D]/86">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-full border-2 border-[#F7DC79] bg-[#F7DC79]/10 flex items-center justify-center text-[#F7DC79] group-hover:rotate-12 transition-transform">
+          <i data-lucide="lightbulb" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-none">
+          <div class="chalk-brand text-xl sm:text-2xl tracking-wider text-[#F4F1E8]">IDEAGRAM</div>
+          <div class="text-[10px] font-mono tracking-widest text-[#F7DC79]/80" dir="ltr">ideagram.ir</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#E5E1D8]">
+        <a href="#domains" class="hover:text-[#F7DC79] transition-colors" data-i18n="nav.domains">حوزه‌های تخصصی</a>
+        <a href="#languages" class="hover:text-[#89DFB4] transition-colors" data-i18n="nav.languages">زبان‌ها و تکنولوژی</a>
+        <a href="#why" class="hover:text-[#85CAF0] transition-colors" data-i18n="nav.why">آمار استودیو</a>
+        <a href="#contact" class="hover:text-[#F48E82] transition-colors" data-i18n="nav.contact">تماس و مشاوره</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center p-0.5 rounded-full border border-[#F4F1E8]/35 bg-[#111416]/85 text-[11px]">
+          <button type="button" data-lang="fa" class="lang-btn px-2.5 py-1 rounded-full text-[#D6D3CB] transition-all">FA</button>
+          <button type="button" data-lang="ar" class="lang-btn px-2.5 py-1 rounded-full text-[#D6D3CB] transition-all">AR</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-[#D6D3CB] transition-all">EN</button>
+        </div>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border-2 border-dashed border-[#F7DC79] text-xs font-bold text-[#F7DC79] hover:bg-[#F7DC79]/15 transition-all" data-i18n="nav.cta">شروع پروژه</a>
+      </div>
+    </div>
+    <div class="chalk-divider max-w-7xl mx-auto"></div>
+  </header>
+
+  <main id="top" class="relative">
+    <!-- =================================================================== -->
+    <!-- SECTION 1: HERO -->
+    <!-- =================================================================== -->
+    <section class="pt-8 pb-12 sm:pt-14 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#F7DC79]/55 bg-[#F7DC79]/10 text-[#F7DC79] text-xs font-bold">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              <span data-i18n="hero.drawNotice">با ماوس و گچ سفید روی تخته بنویس!</span>
+              <span id="geoTag" class="font-mono text-[10px] opacity-80"></span>
+            </div>
+
+            <div>
+              <h1 class="chalk-brand text-5xl sm:text-7xl tracking-wider text-[#F7DC79] drop-shadow-[0_4px_0_rgba(0,0,0,0.65)]" dir="ltr">
+                IDEAGRAM
+              </h1>
+              <svg viewBox="0 0 280 16" class="w-52 sm:w-64 h-4 text-[#F48E82] mt-1" fill="none">
+                <path d="M4 9 Q 42 2, 80 9 T 156 9 T 274 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+                <path d="M16 14 Q 60 9, 108 13 T 260 13" stroke="#F7DC79" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 4" />
+              </svg>
+            </div>
+
+            <!-- Calm Cycling Hero Headline -->
+            <div class="min-h-[3.8rem] sm:min-h-[4.4rem]">
+              <p class="chalk-display text-2xl sm:text-3xl text-[#F4F1E8] leading-snug">
+                <span id="heroTypewriter"></span><span class="typing-caret text-[#89DFB4]"></span>
+              </p>
+            </div>
+
+            <p class="chalk-body text-sm sm:text-base text-[#D4D0C7] leading-relaxed" data-i18n="hero.sub">
+              استودیو جامع برنامه‌نویسی و هوش مصنوعی: طراحی اپلیکیشن موبایل، وب‌سایت، نرم‌افزارهای سازمانی و سیستم‌های مالی، فارکس و ارز دیجیتال با تمام زبان‌های مدرن.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#contact" class="chalk-btn-mint px-6 py-3 text-sm sm:text-base font-extrabold inline-flex items-center gap-2">
+                <span data-i18n="hero.cta1">درخواست مشاوره رایگان</span>
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </a>
+              <a href="#domains" class="chalk-btn-outline px-5 py-3 text-sm sm:text-base font-bold inline-flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-[#89DFB4]"></i>
+                <span data-i18n="hero.cta2">مشاهده تمام حوزه‌ها</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Seamless Chalk Stick-Figure Art -->
+          <div class="lg:col-span-7">
+            <img src="assets/chalk-hero.jpg" alt="Ideagram AI & Software Chalk Illustration" class="w-full h-auto chalk-art-blend" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TRUST METRICS BAR -->
+    <!-- =================================================================== -->
+    <section id="why" class="py-5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="chalk-card p-4 sm:p-5 text-center">
+            <div class="font-mono text-2xl sm:text-3xl font-black text-[#F7DC79]" dir="ltr">+140</div>
+            <div class="chalk-body text-xs sm:text-sm text-[#CFCBC2] mt-1" data-i18n="kpi.k1">پروژه و سیستم عملیاتی</div>
+          </div>
+          <div class="chalk-card p-4 sm:p-5 text-center">
+            <div class="font-mono text-2xl sm:text-3xl font-black text-[#89DFB4]" dir="ltr">99.98%</div>
+            <div class="chalk-body text-xs sm:text-sm text-[#CFCBC2] mt-1" data-i18n="kpi.k2">پایداری سرور و سیستم‌ها</div>
+          </div>
+          <div class="chalk-card p-4 sm:p-5 text-center">
+            <div class="font-mono text-2xl sm:text-3xl font-black text-[#85CAF0]" dir="ltr">+20</div>
+            <div class="chalk-body text-xs sm:text-sm text-[#CFCBC2] mt-1" data-i18n="kpi.k3">زبان و فریم‌ورک تخصصی</div>
+          </div>
+          <div class="chalk-card p-4 sm:p-5 text-center">
+            <div class="font-mono text-2xl sm:text-3xl font-black text-[#F48E82]" dir="ltr">24/7</div>
+            <div class="chalk-body text-xs sm:text-sm text-[#CFCBC2] mt-1" data-i18n="kpi.k4">پشتیبانی و پایش هوشمند</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chalk-divider max-w-6xl mx-auto my-10"></div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: ALL 4 DOMAINS VISIBLE DIRECTLY ON PAGE (NO TABS, CALM MOTION!) -->
+    <!-- =================================================================== -->
+    <section id="domains" class="py-8 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <div class="chalk-title-frame">
+            <h2 class="chalk-display text-3xl sm:text-4xl text-[#F7DC79]" data-i18n="domains.title">همه حوزه‌های تخصصی ما در یک نگاه</h2>
+          </div>
+          <p class="chalk-body text-sm sm:text-base text-[#CFCBC2]" data-i18n="domains.sub">
+            هر چهار ستون اصلی مهندسی نرم‌افزار و هوش مصنوعی، با کیفیت یکسان و حرکت آرام و دلنشین
+          </p>
+        </div>
+
+        <!-- 2x2 Balanced Showcase Grid (All Visible Immediately!) -->
+        <div class="grid lg:grid-cols-2 gap-7">
+          <!-- 1. AI & Autonomous Agents -->
+          <article class="chalk-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full border border-[#F7DC79] text-[#F7DC79] flex items-center justify-center"><i data-lucide="brain-circuit" class="w-4 h-4"></i></span>
+                <h3 class="chalk-display text-2xl text-[#F7DC79]" data-i18n="domains.d1t">هوش مصنوعی و عامل‌های هوشمند</h3>
+              </div>
+              <span class="text-[11px] font-mono text-[#89DFB4]" dir="ltr">AI • LLM</span>
+            </div>
+            <div class="rounded-xl border border-[#F4F1E8]/20 bg-[#101315]/60 p-2 h-44">
+              <canvas id="canvasAI" class="w-full h-full block"></canvas>
+            </div>
+            <p class="chalk-body text-sm text-[#D4D0C7] leading-relaxed" data-i18n="domains.d1d">
+              چت‌بات‌های هوشمند سازمانی، سیستم‌های RAG، پردازش تصویر و صدا و اتوماسیون هوشمند فرآیندها.
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono" dir="ltr">
+              <span class="px-2.5 py-0.5 rounded-full border border-[#F7DC79]/45 text-[#F7DC79]">Python</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#89DFB4]/45 text-[#89DFB4]">PyTorch</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#85CAF0]/45 text-[#85CAF0]">LLM & RAG</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#F48E82]/45 text-[#F48E82]">AI Agents</span>
+            </div>
+          </article>
+
+          <!-- 2. Mobile Apps & Creative Web -->
+          <article class="chalk-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full border border-[#85CAF0] text-[#85CAF0] flex items-center justify-center"><i data-lucide="smartphone" class="w-4 h-4"></i></span>
+                <h3 class="chalk-display text-2xl text-[#85CAF0]" data-i18n="domains.d2t">اپلیکیشن موبایل و وب‌سایت مدرن</h3>
+              </div>
+              <span class="text-[11px] font-mono text-[#85CAF0]" dir="ltr">iOS • Android • Web</span>
+            </div>
+            <div class="rounded-xl border border-[#F4F1E8]/20 bg-[#101315]/60 p-2 h-44">
+              <canvas id="canvasApps" class="w-full h-full block"></canvas>
+            </div>
+            <p class="chalk-body text-sm text-[#D4D0C7] leading-relaxed" data-i18n="domains.d2d">
+              توسعه اپ‌های سریع iOS و Android با فلاتر و نیتیو، و طراحی سایت‌های خلاقانه، فروشگاهی و SaaS با سئو کامل.
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono" dir="ltr">
+              <span class="px-2.5 py-0.5 rounded-full border border-[#85CAF0]/45 text-[#85CAF0]">Flutter / Dart</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#F7DC79]/45 text-[#F7DC79]">Swift / Kotlin</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#89DFB4]/45 text-[#89DFB4]">React / Next.js</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#F48E82]/45 text-[#F48E82]">Vue / TS</span>
+            </div>
+          </article>
+
+          <!-- 3. Practical Software, Desktop & Enterprise ERP/CRM -->
+          <article class="chalk-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full border border-[#89DFB4] text-[#89DFB4] flex items-center justify-center"><i data-lucide="layers" class="w-4 h-4"></i></span>
+                <h3 class="chalk-display text-2xl text-[#89DFB4]" data-i18n="domains.d3t">نرم‌افزارهای کاربردی و سازمانی</h3>
+              </div>
+              <span class="text-[11px] font-mono text-[#F7DC79]" dir="ltr">ERP • CRM • API</span>
+            </div>
+            <div class="rounded-xl border border-[#F4F1E8]/20 bg-[#101315]/60 p-2 h-44">
+              <canvas id="canvasSoft" class="w-full h-full block"></canvas>
+            </div>
+            <p class="chalk-body text-sm text-[#D4D0C7] leading-relaxed" data-i18n="domains.d3d">
+              برنامه‌نویسی سیستم‌های مدیریت فروش، حسابداری، انبارداری، نرم‌افزارهای دسکتاپ و بک‌اندهای پرترافیک ابری.
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono" dir="ltr">
+              <span class="px-2.5 py-0.5 rounded-full border border-[#89DFB4]/45 text-[#89DFB4]">C# / .NET</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#85CAF0]/45 text-[#85CAF0]">Go / Rust</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#F7DC79]/45 text-[#F7DC79]">Java / PHP</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#F48E82]/45 text-[#F48E82]">Docker / Cloud</span>
+            </div>
+          </article>
+
+          <!-- 4. FinTech, Forex & Cryptocurrency -->
+          <article class="chalk-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full border border-[#F48E82] text-[#F48E82] flex items-center justify-center"><i data-lucide="candlestick-chart" class="w-4 h-4"></i></span>
+                <h3 class="chalk-display text-2xl text-[#F48E82]" data-i18n="domains.d4t">فین‌تک، فارکس و ارز دیجیتال</h3>
+              </div>
+              <span id="livePriceBadge" class="text-[11px] font-mono text-[#89DFB4]" dir="ltr">XAU/USD 2684.50</span>
+            </div>
+            <div class="rounded-xl border border-[#F4F1E8]/20 bg-[#101315]/60 p-2 h-44">
+              <canvas id="canvasFintech" class="w-full h-full block"></canvas>
+            </div>
+            <p class="chalk-body text-sm text-[#D4D0C7] leading-relaxed" data-i18n="domains.d4d">
+              ساخت اکسپرت‌های دقیق MT4/MT5، ربات‌های آربیتراژ رمزارز، داشبوردهای مدیریت ریسک، کیف‌پول و قراردادهای هوشمند.
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono" dir="ltr">
+              <span class="px-2.5 py-0.5 rounded-full border border-[#F48E82]/45 text-[#F48E82]">MQL4 / MQL5</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#F7DC79]/45 text-[#F7DC79]">Python Quant</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#89DFB4]/45 text-[#89DFB4]">Solidity / Web3</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[#85CAF0]/45 text-[#85CAF0]">Trading Bots</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FULL LANGUAGES & TECHNOLOGIES CHALKBOARD STRIP -->
+    <!-- =================================================================== -->
+    <section id="languages" class="py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="chalk-card p-6 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="chalk-display text-2xl text-[#F7DC79]" data-i18n="languages.title">پوشش کامل تمام زبان‌ها و فناوری‌های برنامه‌نویسی</h3>
+            <span class="text-xs font-mono text-[#89DFB4]" dir="ltr">FULL-STACK • EVERY PLATFORM</span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono" dir="ltr">
+            <span class="px-3 py-1 rounded-full border border-[#F7DC79]/50 text-[#F7DC79]">Python</span>
+            <span class="px-3 py-1 rounded-full border border-[#85CAF0]/50 text-[#85CAF0]">JavaScript / TypeScript</span>
+            <span class="px-3 py-1 rounded-full border border-[#89DFB4]/50 text-[#89DFB4]">React / Next.js</span>
+            <span class="px-3 py-1 rounded-full border border-[#F48E82]/50 text-[#F48E82]">Vue / Nuxt</span>
+            <span class="px-3 py-1 rounded-full border border-[#85CAF0]/50 text-[#85CAF0]">Flutter / Dart</span>
+            <span class="px-3 py-1 rounded-full border border-[#F7DC79]/50 text-[#F7DC79]">Swift / Kotlin</span>
+            <span class="px-3 py-1 rounded-full border border-[#89DFB4]/50 text-[#89DFB4]">C# / .NET</span>
+            <span class="px-3 py-1 rounded-full border border-[#F48E82]/50 text-[#F48E82]">C / C++</span>
+            <span class="px-3 py-1 rounded-full border border-[#85CAF0]/50 text-[#85CAF0]">Go (Golang)</span>
+            <span class="px-3 py-1 rounded-full border border-[#F7DC79]/50 text-[#F7DC79]">Rust</span>
+            <span class="px-3 py-1 rounded-full border border-[#89DFB4]/50 text-[#89DFB4]">Java / Spring</span>
+            <span class="px-3 py-1 rounded-full border border-[#F48E82]/50 text-[#F48E82]">PHP / Laravel</span>
+            <span class="px-3 py-1 rounded-full border border-[#F7DC79]/50 text-[#F7DC79]">Node.js / FastAPI</span>
+            <span class="px-3 py-1 rounded-full border border-[#89DFB4]/50 text-[#89DFB4]">PyTorch / LLM / RAG</span>
+            <span class="px-3 py-1 rounded-full border border-[#85CAF0]/50 text-[#85CAF0]">MQL4 / MQL5 / Web3</span>
+            <span class="px-3 py-1 rounded-full border border-[#F4F1E8]/40 text-[#F4F1E8]">PostgreSQL / Redis / Docker / Cloudflare</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chalk-divider max-w-6xl mx-auto my-10"></div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: CONTACT HUB + SEAMLESS CHALK ART + QUICK FORM -->
+    <!-- =================================================================== -->
+    <section id="contact" class="py-10 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <div class="chalk-title-frame">
+            <h2 class="chalk-display text-3xl sm:text-4xl text-[#F7DC79]" data-i18n="contact.title">ایده بعدی را با هم روی تخته بسازیم!</h2>
+          </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+          <img src="assets/chalk-contact.jpg" alt="Ideagram Contact Stick Figures Chalk Art" class="w-full h-auto chalk-art-blend" />
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+            <a id="linkTelegram" href="https://t.me/ideagramir" target="_blank" rel="noopener noreferrer" class="chalk-card p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full border border-[#85CAF0] text-[#85CAF0] flex items-center justify-center"><i data-lucide="send" class="w-4 h-4"></i></div>
+                <div>
+                  <div class="text-xs text-[#C2BFB6]" data-i18n="contact.telegram">تلگرام رسمی</div>
+                  <div class="font-mono font-bold text-[#85CAF0]" dir="ltr">@ideagramir</div>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#C2BFB6]"></i>
+            </a>
+
+            <button type="button" id="copyEmailBtn" class="chalk-card p-4 flex items-center justify-between gap-3 text-start">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full border border-[#F7DC79] text-[#F7DC79] flex items-center justify-center"><i data-lucide="mail" class="w-4 h-4"></i></div>
+                <div>
+                  <div class="text-xs text-[#C2BFB6]" data-i18n="contact.email">ایمیل رسمی (کلیک برای کپی)</div>
+                  <div class="font-mono font-bold text-[#F7DC79]" dir="ltr">info@ideagram.ir</div>
+                </div>
+              </div>
+              <i data-lucide="copy" class="w-4 h-4 text-[#C2BFB6]"></i>
+            </button>
+
+            <a id="linkWhatsapp" href="https://wa.me/989120000000" target="_blank" rel="noopener noreferrer" class="chalk-card p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full border border-[#89DFB4] text-[#89DFB4] flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></div>
+                <div>
+                  <div class="text-xs text-[#C2BFB6]" data-i18n="contact.whatsapp">واتس‌اپ</div>
+                  <div id="whatsappDisplay" class="font-mono font-bold text-[#89DFB4]" dir="ltr">+98 912 000 0000</div>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#C2BFB6]"></i>
+            </a>
+
+            <a id="linkPhone" href="tel:+982100000000" class="chalk-card p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full border border-[#F48E82] text-[#F48E82] flex items-center justify-center"><i data-lucide="phone-call" class="w-4 h-4"></i></div>
+                <div>
+                  <div class="text-xs text-[#C2BFB6]" data-i18n="contact.phone">تلفن تماس</div>
+                  <div id="phoneDisplay" class="font-mono font-bold text-[#F48E82]" dir="ltr">+98 21 0000 0000</div>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#C2BFB6]"></i>
+            </a>
+          </div>
+
+          <form id="contactForm" class="lg:col-span-7 chalk-card p-6 sm:p-7 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fName" class="block text-xs font-bold text-[#F7DC79] mb-1.5" data-i18n="form.name">نام و نام خانوادگی</label>
+                <input id="fName" type="text" required class="chalk-body w-full px-4 py-2.5 rounded-xl bg-[#111416]/85 border border-[#F4F1E8]/35 text-sm text-[#F4F1E8] focus:outline-none focus:border-[#89DFB4]" />
+              </div>
+              <div>
+                <label for="fContact" class="block text-xs font-bold text-[#F7DC79] mb-1.5" data-i18n="form.contact">شماره تماس / تلگرام / ایمیل</label>
+                <input id="fContact" type="text" required class="chalk-body w-full px-4 py-2.5 rounded-xl bg-[#111416]/85 border border-[#F4F1E8]/35 text-sm text-[#F4F1E8] focus:outline-none focus:border-[#89DFB4]" />
+              </div>
+            </div>
+            <div>
+              <label for="fMsg" class="block text-xs font-bold text-[#F7DC79] mb-1.5" data-i18n="form.msg">شرح کوتاه پروژه یا ایده</label>
+              <textarea id="fMsg" rows="3" required class="chalk-body w-full px-4 py-2.5 rounded-xl bg-[#111416]/85 border border-[#F4F1E8]/35 text-sm text-[#F4F1E8] focus:outline-none focus:border-[#89DFB4]"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button type="submit" class="chalk-btn-mint px-6 py-2.5 text-sm font-extrabold inline-flex items-center gap-2">
+                <i data-lucide="rocket" class="w-4 h-4"></i>
+                <span data-i18n="form.submit">ارسال درخواست مشاوره</span>
+              </button>
+              <span class="text-xs font-mono text-[#C2BFB6]" dir="ltr">info@ideagram.ir</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative pb-10">
+    <div class="chalk-divider max-w-6xl mx-auto mb-5"></div>
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#C2BFB6]">
+      <div><span class="chalk-brand text-base text-[#F7DC79]">IDEAGRAM</span> • <span dir="ltr">ideagram.ir</span></div>
+      <div class="chalk-body" data-i18n="footer.copy">© 2026 ایده‌گرام — مهندسی نرم‌افزار، هوش مصنوعی، اپلیکیشن و سیستم‌های هوشمند</div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CLEAN WOODEN CHALK TRAY: 1 WHITE CHALK + FELT ERASER + CLEAR ALL -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-1.5 max-w-[95vw]">
+    <div id="chalkHintPill" class="px-3.5 py-1 rounded-full bg-[#131618]/92 border border-[#F7DC79]/55 text-[11px] font-bold text-[#F7DC79] shadow-lg flex items-center gap-1.5">
+      <span>✏️</span>
+      <span data-i18n="tray.hint">گچ سفید آماده است! روی صفحه بنویس و با تخته‌پاک‌کن پاک کن</span>
+    </div>
+
+    <div class="chalk-tray rounded-2xl px-4 py-2.5 flex items-center gap-3">
+      <!-- Single Default White Chalk -->
+      <button type="button" id="chalkToolBtn" class="white-chalk-btn active-tool px-3.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5">
+        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+        <span data-i18n="tray.chalk">گچ سفید</span>
+      </button>
+
+      <!-- Physical Drag-to-Erase Felt Eraser -->
+      <button type="button" id="eraserToolBtn" class="felt-eraser px-3.5 py-1.5 rounded-lg text-xs font-bold text-[#FAF5EB] flex items-center gap-1.5">
+        <i data-lucide="eraser" class="w-3.5 h-3.5 text-[#F7DC79]"></i>
+        <span data-i18n="tray.eraser">تخته‌پاک‌کن</span>
+      </button>
+
+      <!-- Clear Entire Board -->
+      <button type="button" id="clearAllBtn" class="px-3 py-1.5 rounded-lg bg-[#16191B]/80 border border-[#F48E82]/45 text-xs font-bold text-[#F48E82] hover:bg-[#F48E82]/15 transition-colors flex items-center gap-1.5">
+        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+        <span data-i18n="tray.clear">پاکِ کل</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SITE CONFIGURATION
+    // =========================================================================
+    const SITE_CONFIG = {
+      email: 'info@ideagram.ir',
+      telegramHandle: 'ideagramir',
+      whatsappNumber: '989120000000',
+      whatsappDisplay: '+98 912 000 0000',
+      phoneHref: '+982100000000',
+      phoneDisplay: '+98 21 0000 0000',
+    };
+
+    // =========================================================================
+    // 2. TRILINGUAL COPY (FA / AR / EN)
+    // =========================================================================
+    const I18N = {
+      fa: {
+        dir: 'rtl',
+        title: 'IDEAGRAM | استودیو مهندسی نرم‌افزار، هوش مصنوعی، اپلیکیشن و سیستم‌های هوشمند',
+        nav: { domains: 'حوزه‌های تخصصی', languages: 'زبان‌ها و تکنولوژی', why: 'آمار استودیو', contact: 'تماس و مشاوره', cta: 'شروع پروژه' },
+        hero: {
+          drawNotice: 'با ماوس و گچ سفید روی تخته بنویس!',
+          phrases: [
+            'برنامه‌نویسی سایت، اپ و هوش مصنوعی...',
+            'نرم‌افزارهای کاربردی و سیستم‌های سازمانی...',
+            'از ایده روی تخته تا محصول حرفه‌ای...',
+          ],
+          sub: 'استودیو جامع برنامه‌نویسی و هوش مصنوعی: طراحی اپلیکیشن موبایل، وب‌سایت، نرم‌افزارهای سازمانی و سیستم‌های مالی، فارکس و ارز دیجیتال با تمام زبان‌های مدرن.',
+          cta1: 'درخواست مشاوره رایگان',
+          cta2: 'مشاهده تمام حوزه‌ها',
+        },
+        kpi: { k1: 'پروژه و سیستم عملیاتی', k2: 'پایداری سرور و سیستم‌ها', k3: 'زبان و فریم‌ورک تخصصی', k4: 'پشتیبانی و پایش هوشمند' },
+        domains: {
+          title: 'همه حوزه‌های تخصصی ما در یک نگاه',
+          sub: 'هر چهار ستون اصلی مهندسی نرم‌افزار و هوش مصنوعی، با کیفیت یکسان و حرکت آرام و دلنشین',
+          d1t: 'هوش مصنوعی و عامل‌های هوشمند',
+          d1d: 'چت‌بات‌های هوشمند سازمانی، سیستم‌های RAG، پردازش تصویر و صدا و اتوماسیون هوشمند فرآیندها.',
+          d2t: 'اپلیکیشن موبایل و وب‌سایت مدرن',
+          d2d: 'توسعه اپ‌های سریع iOS و Android با فلاتر و نیتیو، و طراحی سایت‌های خلاقانه، فروشگاهی و SaaS با سئو کامل.',
+          d3t: 'نرم‌افزارهای کاربردی و سازمانی',
+          d3d: 'برنامه‌نویسی سیستم‌های مدیریت فروش، حسابداری، انبارداری، نرم‌افزارهای دسکتاپ و بک‌اندهای پرترافیک ابری.',
+          d4t: 'فین‌تک، فارکس و ارز دیجیتال',
+          d4d: 'ساخت اکسپرت‌های دقیق MT4/MT5، ربات‌های آربیتراژ رمزارز، داشبوردهای مدیریت ریسک، کیف‌پول و قراردادهای هوشمند.',
+        },
+        languages: { title: 'پوشش کامل تمام زبان‌ها و فناوری‌های برنامه‌نویسی' },
+        contact: { title: 'ایده بعدی را با هم روی تخته بسازیم!', telegram: 'تلگرام رسمی', email: 'ایمیل رسمی (کلیک برای کپی)', whatsapp: 'واتس‌اپ', phone: 'تلفن تماس' },
+        form: { name: 'نام و نام خانوادگی', contact: 'شماره تماس / تلگرام / ایمیل', msg: 'شرح کوتاه پروژه یا ایده', submit: 'ارسال درخواست مشاوره', sent: 'متن درخواست کپی شد و برنامه ایمیل باز می‌شود!' },
+        tray: {
+          hint: 'گچ سفید آماده است! روی صفحه بنویس و با تخته‌پاک‌کن پاک کن',
+          chalk: 'گچ سفید',
+          eraser: 'تخته‌پاک‌کن',
+          clear: 'پاکِ کل',
+          eraserActive: 'تخته‌پاک‌کن فعال شد! ماوس را روی نوشته‌ها بکش تا پاک شوند.',
+          chalkActive: 'گچ سفید آماده نوشتن است!',
+        },
+        footer: { copy: '© 2026 ایده‌گرام — مهندسی نرم‌افزار، هوش مصنوعی، اپلیکیشن و سیستم‌های هوشمند' },
+        toasts: { copied: 'ایمیل info@ideagram.ir کپی شد!', cleared: 'کل تخته سیاه پاک شد!' },
+      },
+
+      ar: {
+        dir: 'rtl',
+        title: 'IDEAGRAM | استوديو البرمجيات والذكاء الاصطناعي والتطبيقات والأنظمة',
+        nav: { domains: 'مجالاتنا', languages: 'اللغات والتقنيات', why: 'أرقام الاستوديو', contact: 'تواصل معنا', cta: 'ابدأ مشروعك' },
+        hero: {
+          drawNotice: 'اكتب بالماوس والطباشير الأبيض على اللوح!',
+          phrases: [
+            'برمجة المواقع والتطبيقات والذكاء الاصطناعي...',
+            'برامج عملية وأنظمة مؤسسية متكاملة...',
+            'من فكرة على اللوح إلى منتج احترافي...',
+          ],
+          sub: 'استوديو شامل لهندسة البرمجيات والذكاء الاصطناعي: تطبيقات الجوال، المواقع، الأنظمة الإدارية، والفينتك والفوركس بجميع لغات البرمجة الحديثة.',
+          cta1: 'اطلب استشارة مجانية',
+          cta2: 'استكشف جميع المجالات',
+        },
+        kpi: { k1: 'مشروع ونظام فعّال', k2: 'استقرار الخوادم والأنظمة', k3: 'لغة وإطار عمل متخصص', k4: 'دعم ومراقبة ذكية' },
+        domains: {
+          title: 'جميع مجالاتنا التقنية في مكان واحد',
+          sub: 'الركائز الأربع لهندسة البرمجيات والذكاء الاصطناعي بحركة هادئة ومريحة للعين',
+          d1t: 'الذكاء الاصطناعي والوكلاء الأذكياء',
+          d1d: 'مساعدون أذكياء للمؤسسات، أنظمة RAG، معالجة الصور والصوت وأتمتة الأعمال بالكامل.',
+          d2t: 'تطبيقات الجوال والمواقع الحديثة',
+          d2d: 'تطوير تطبيقات iOS وAndroid بـ Flutter والبرمجة الأصلية، ومواقع إبداعية ومنصات SaaS مهيأة للـ SEO.',
+          d3t: 'البرمجيات العملية وأنظمة المؤسسات',
+          d3d: 'برمجة أنظمة المبيعات والمحاسبة والمخزون وبرامج سطح المكتب وخوادم سحابية عالية الأداء.',
+          d4t: 'الفينتك والفوركس والعملات الرقمية',
+          d4d: 'خبراء التداول MT4/MT5، روبوتات مراجحة الكريبتو، لوحات إدارة المخاطر والعقود الذكية Web3.',
+        },
+        languages: { title: 'تغطية شاملة لجميع لغات وتقنيات البرمجة' },
+        contact: { title: 'لنبني فكرتك القادمة معاً على اللوح!', telegram: 'تيليغرام الرسمي', email: 'البريد الرسمي (نسخ)', whatsapp: 'واتساب', phone: 'الهاتف' },
+        form: { name: 'الاسم الكامل', contact: 'الهاتف / تيليغرام / البريد', msg: 'وصف مختصر لفكرة المشروع', submit: 'إرسال طلب الاستشارة', sent: 'تم نسخ طلبك وسيُفتح تطبيق البريد!' },
+        tray: {
+          hint: 'الطباشير الأبيض جاهز! اكتب على اللوح وامسح بالممحاة',
+          chalk: 'طباشير أبيض',
+          eraser: 'ممحاة اللوح',
+          clear: 'مسح الكل',
+          eraserActive: 'الممحاة مفعّلة! اسحبها فوق الكتابات لمسحها.',
+          chalkActive: 'الطباشير الأبيض جاهز للكتابة!',
+        },
+        footer: { copy: '© 2026 إيديغرام — هندسة البرمجيات والذكاء الاصطناعي والتطبيقات' },
+        toasts: { copied: 'تم نسخ البريد info@ideagram.ir!', cleared: 'تم مسح اللوح بالكامل!' },
+      },
+
+      en: {
+        dir: 'ltr',
+        title: 'IDEAGRAM — Full-Spectrum Software, AI, Mobile, Web & FinTech Studio',
+        nav: { domains: 'Capabilities', languages: 'Languages & Stack', why: 'Metrics', contact: 'Contact', cta: 'Start Project' },
+        hero: {
+          drawNotice: 'Write anywhere on the board with white chalk!',
+          phrases: [
+            'Web, Mobile Apps & AI Engineering...',
+            'Practical Software & Enterprise Systems...',
+            'From Chalk Sketch to Production Scale...',
+          ],
+          sub: 'Full-spectrum creative software studio: Mobile apps, modern websites, enterprise & desktop software, AI agents, and FinTech/Forex systems across every modern language.',
+          cta1: 'Book Free Consultation',
+          cta2: 'Explore All Domains',
+        },
+        kpi: { k1: 'Production Systems', k2: 'Server & App Uptime', k3: 'Languages & Frameworks', k4: 'AI Monitoring & Support' },
+        domains: {
+          title: 'All Four Core Domains at a Glance',
+          sub: 'Every pillar of software & AI engineering shown directly on the board with calm, eye-friendly motion',
+          d1t: 'AI & Autonomous Agents',
+          d1d: 'Enterprise chatbots, RAG knowledge bases, vision & audio intelligence, and workflow automation.',
+          d2t: 'Mobile Apps & Creative Web',
+          d2d: 'Fluid iOS & Android apps in Flutter/Native, plus creative multilingual SEO-ready websites and SaaS.',
+          d3t: 'Practical & Enterprise Software',
+          d3d: 'Custom CRM, ERP, accounting, inventory, desktop software, and high-throughput cloud backends.',
+          d4t: 'FinTech, Forex & Crypto',
+          d4d: 'Precision MT4/MT5 experts, crypto arbitrage bots, automated risk dashboards, wallets & Web3.',
+        },
+        languages: { title: 'Complete Coverage of Modern Programming Languages' },
+        contact: { title: "Let's Sketch Your Next Big Idea Together!", telegram: 'Official Telegram', email: 'Official Email (Click to Copy)', whatsapp: 'WhatsApp', phone: 'Direct Phone' },
+        form: { name: 'Full Name', contact: 'Phone / Telegram / Email', msg: 'Brief Project Description', submit: 'Send Consultation Request', sent: 'Brief copied and opening your email client!' },
+        tray: {
+          hint: 'White chalk is ready! Draw on the board & rub off with the felt eraser',
+          chalk: 'White Chalk',
+          eraser: 'Eraser',
+          clear: 'Clear All',
+          eraserActive: 'Felt Eraser ON! Drag over your chalk marks to wipe them.',
+          chalkActive: 'White chalk ready!',
+        },
+        footer: { copy: '© 2026 IDEAGRAM — Full-Spectrum Software, AI, Apps & Systems' },
+        toasts: { copied: 'Copied info@ideagram.ir!', cleared: 'Chalkboard wiped clean!' },
+      },
+    };
+
+    const ARAB_COUNTRIES = new Set(['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'IQ', 'JO', 'LB', 'EG', 'MA', 'DZ', 'TN', 'LY', 'YE', 'SY', 'PS', 'SD']);
+    const PERSIAN_COUNTRIES = new Set(['IR', 'AF', 'TJ']);
+    let currentLang = 'fa';
+    let toastTimer = null;
+
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function getPath(obj, path) {
+      return path.split('.').reduce((acc, p) => (acc && acc[p] !== undefined ? acc[p] : null), obj);
+    }
+
+    // =========================================================================
+    // 3. REALISTIC DUSTY CHALKBOARD BACKGROUND (Clean + Subtle Wiped Chalk Residue)
+    // =========================================================================
+    function renderRealChalkboardBg() {
+      const canvas = document.getElementById('slateBgCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = (canvas.width = window.innerWidth);
+      const h = (canvas.height = window.innerHeight);
+
+      const bg = ctx.createRadialGradient(w * 0.48, h * 0.3, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
+      bg.addColorStop(0, '#272C30');
+      bg.addColorStop(0.55, '#1C2023');
+      bg.addColorStop(1, '#121517');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Tasteful subtle chalk-dust clouds (not messy, just realistic beauty)
+      for (let i = 0; i < 20; i++) {
+        const cx = Math.random() * w;
+        const cy = Math.random() * h;
+        const rx = 140 + Math.random() * 260;
+        const ry = 50 + Math.random() * 110;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((Math.random() - 0.5) * 0.8);
+        const g = ctx.createRadialGradient(0, 0, 8, 0, 0, rx);
+        g.addColorStop(0, 'rgba(244, 241, 232, 0.05)');
+        g.addColorStop(0.65, 'rgba(244, 241, 232, 0.015)');
+        g.addColorStop(1, 'rgba(244, 241, 232, 0)');
+        ctx.fillStyle = g;
+        ctx.scale(1, ry / rx);
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Gentle faint felt-eraser wipe arcs
+      ctx.save();
+      ctx.strokeStyle = 'rgba(244, 241, 232, 0.025)';
+      for (let i = 0; i < 10; i++) {
+        ctx.lineWidth = 22 + Math.random() * 24;
+        ctx.lineCap = 'round';
+        const sx = Math.random() * w;
+        const sy = Math.random() * h;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.quadraticCurveTo(sx + 130, sy - 35 + Math.random() * 70, sx + 260, sy + (Math.random() - 0.5) * 60);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Fine matte slate mineral grain
+      for (let i = 0; i < 4200; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const a = Math.random() * 0.06;
+        ctx.fillStyle = i % 3 === 0 ? `rgba(248,245,238,${a})` : `rgba(0,0,0,${a * 1.3})`;
+        ctx.fillRect(x, y, 1.3, 1.3);
+      }
+    }
+
+    // =========================================================================
+    // 4. WHITE CHALK ONLY + PHYSICAL DRAG-TO-ERASE FELT ERASER + CLEAR ALL
+    // =========================================================================
+    function initChalkAndEraser() {
+      const canvas = document.getElementById('chalkDrawCanvas');
+      const eraserCursor = document.getElementById('eraserCursor');
+      const chalkBtn = document.getElementById('chalkToolBtn');
+      const eraserBtn = document.getElementById('eraserToolBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const hintPill = document.getElementById('chalkHintPill');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let tool = 'chalk'; // 'chalk' | 'eraser'
+      let isDown = false;
+      let lastX = 0, lastY = 0;
+
+      function resize() {
+        const tmp = document.createElement('canvas');
+        tmp.width = canvas.width; tmp.height = canvas.height;
+        if (canvas.width > 0 && canvas.height > 0) tmp.getContext('2d').drawImage(canvas, 0, 0);
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        if (tmp.width > 0 && tmp.height > 0) ctx.drawImage(tmp, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', () => { resize(); renderRealChalkboardBg(); });
+
+      function drawWhiteChalk(x1, y1, x2, y2) {
+        const dist = Math.hypot(x2 - x1, y2 - y1);
+        const steps = Math.max(1, Math.floor(dist / 2));
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#F4F1E8';
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const x = x1 + (x2 - x1) * t;
+          const y = y1 + (y2 - y1) * t;
+          for (let d = 0; d < 6; d++) {
+            const ox = (Math.random() - 0.5) * 4.8;
+            const oy = (Math.random() - 0.5) * 4.8;
+            ctx.globalAlpha = 0.28 + Math.random() * 0.5;
+            ctx.fillRect(x + ox, y + oy, 1.7, 1.7);
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function eraseStroke(x1, y1, x2, y2) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = 46;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (tool === 'eraser' && eraserCursor) {
+          const overUI = !!e.target.closest('a, button, input, textarea, select, header, .chalk-tray');
+          eraserCursor.style.display = overUI ? 'none' : 'block';
+          eraserCursor.style.left = e.clientX + 'px';
+          eraserCursor.style.top = e.clientY + 'px';
+        }
+        if (!isDown) return;
+        if (tool === 'chalk') drawWhiteChalk(lastX, lastY, e.clientX, e.clientY);
+        else eraseStroke(lastX, lastY, e.clientX, e.clientY);
+        lastX = e.clientX; lastY = e.clientY;
+      });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target.closest('a, button, input, textarea, select, header, .chalk-tray')) return;
+        isDown = true;
+        lastX = e.clientX; lastY = e.clientY;
+        if (hintPill) hintPill.classList.add('hidden');
+        if (tool === 'chalk') drawWhiteChalk(lastX, lastY, lastX + 0.5, lastY + 0.5);
+        else eraseStroke(lastX, lastY, lastX + 0.5, lastY + 0.5);
+      });
+
+      window.addEventListener('pointerup', () => { isDown = false; });
+      window.addEventListener('pointercancel', () => { isDown = false; });
+
+      chalkBtn.addEventListener('click', () => {
+        tool = 'chalk';
+        document.body.classList.add('mode-chalk');
+        document.body.classList.remove('mode-eraser');
+        if (eraserCursor) eraserCursor.style.display = 'none';
+        chalkBtn.classList.add('active-tool');
+        eraserBtn.classList.remove('active-tool');
+        showToast(I18N[currentLang].tray.chalkActive);
+      });
+
+      eraserBtn.addEventListener('click', () => {
+        tool = 'eraser';
+        document.body.classList.remove('mode-chalk');
+        document.body.classList.add('mode-eraser');
+        eraserBtn.classList.add('active-tool');
+        chalkBtn.classList.remove('active-tool');
+        showToast(I18N[currentLang].tray.eraserActive);
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        showToast(I18N[currentLang].toasts.cleared);
+      });
+    }
+
+    // =========================================================================
+    // 5. FOUR CALM, SLOW, EYE-FRIENDLY LIVE CHALK CANVASES (ALL VISIBLE!)
+    // =========================================================================
+    function setupCanvas(id) {
+      const c = document.getElementById(id);
+      if (!c) return null;
+      const ctx = c.getContext('2d');
+      function resize() {
+        const r = c.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = Math.max(200, Math.floor(r.width * dpr));
+        c.height = Math.max(120, Math.floor(r.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      return { c, ctx };
+    }
+
+    function initAllFourCanvases() {
+      const aiObj = setupCanvas('canvasAI');
+      const appsObj = setupCanvas('canvasApps');
+      const softObj = setupCanvas('canvasSoft');
+      const finObj = setupCanvas('canvasFintech');
+
+      // Seed calm Forex candles
+      const candles = [];
+      let base = 2672;
+      for (let i = 0; i < 16; i++) {
+        const open = base;
+        const close = open + (Math.random() - 0.45) * 11;
+        candles.push({ open, close, high: Math.max(open, close) + 5, low: Math.min(open, close) - 5 });
+        base = close;
+      }
+
+      let t = 0;
+      let lastCandleTick = 0;
+
+      function loop(now) {
+        t += 0.008; // Very calm, soothing pace!
+
+        // 1) Calm AI Neural Network
+        if (aiObj) {
+          const { c, ctx } = aiObj;
+          const w = c.parentElement.clientWidth, h = c.parentElement.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+          const layers = [3, 4, 3, 2];
+          const pts = layers.map((cnt, li) => {
+            const x = 42 + (li / (layers.length - 1)) * (w - 84);
+            return Array.from({ length: cnt }, (_, j) => ({
+              x,
+              y: (h / (cnt + 1)) * (j + 1) + Math.sin(t * 1.4 + li + j) * 2.5,
+            }));
+          });
+          for (let li = 0; li < pts.length - 1; li++) {
+            pts[li].forEach((a, ai) => {
+              pts[li + 1].forEach((b, bi) => {
+                ctx.strokeStyle = 'rgba(244,241,232,0.16)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                if ((ai + bi) % 2 === 0) {
+                  const p = (t * 0.45 + ai * 0.25 + bi * 0.35) % 1;
+                  ctx.fillStyle = '#F7DC79';
+                  ctx.beginPath();
+                  ctx.arc(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p, 2.3, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              });
+            });
+          }
+          pts.forEach((col, li) => col.forEach((p) => {
+            ctx.fillStyle = '#14181A';
+            ctx.strokeStyle = li === 0 ? '#85CAF0' : (li === pts.length - 1 ? '#89DFB4' : '#F7DC79');
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }));
+        }
+
+        // 2) Calm Mobile + Web Responsive UI
+        if (appsObj) {
+          const { c, ctx } = appsObj;
+          const w = c.parentElement.clientWidth, h = c.parentElement.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+          const bw = Math.min(200, w * 0.52), bh = h - 28, bx = w * 0.1, by = 14;
+          ctx.strokeStyle = 'rgba(244,241,232,0.75)'; ctx.lineWidth = 1.8;
+          ctx.strokeRect(bx, by, bw, bh);
+          ctx.beginPath(); ctx.moveTo(bx, by + 18); ctx.lineTo(bx + bw, by + 18); ctx.stroke();
+          for (let i = 0; i < 4; i++) {
+            const barH = 22 + Math.abs(Math.sin(t * 1.1 + i * 0.85)) * (bh - 58);
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(133,202,240,0.38)' : 'rgba(247,220,121,0.38)';
+            ctx.strokeStyle = i % 2 === 0 ? '#85CAF0' : '#F7DC79';
+            const rx = bx + 18 + i * ((bw - 36) / 4);
+            ctx.fillRect(rx, by + bh - 12 - barH, 20, barH);
+            ctx.strokeRect(rx, by + bh - 12 - barH, 20, barH);
+          }
+          const pw = Math.min(82, w * 0.22), ph = h - 24, px = bx + bw + Math.min(28, w * 0.06), py = 12;
+          ctx.strokeStyle = '#89DFB4'; ctx.lineWidth = 2;
+          ctx.strokeRect(px, py, pw, ph);
+          const off = Math.sin(t * 1.2) * 6;
+          ctx.fillStyle = 'rgba(244,142,130,0.35)'; ctx.strokeStyle = '#F48E82';
+          ctx.fillRect(px + 10, py + 24 + off, pw - 20, 26); ctx.strokeRect(px + 10, py + 24 + off, pw - 20, 26);
+          ctx.fillStyle = 'rgba(137,223,180,0.3)'; ctx.strokeStyle = '#89DFB4';
+          ctx.fillRect(px + 10, py + 60 + off, pw - 20, 20); ctx.strokeRect(px + 10, py + 60 + off, pw - 20, 20);
+        }
+
+        // 3) Calm Enterprise Software & API Architecture
+        if (softObj) {
+          const { c, ctx } = softObj;
+          const w = c.parentElement.clientWidth, h = c.parentElement.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+          const nodes = [
+            { x: w * 0.17, y: h * 0.5, lbl: 'APP', col: '#85CAF0' },
+            { x: w * 0.48, y: h * 0.28, lbl: 'API / GO', col: '#F7DC79' },
+            { x: w * 0.48, y: h * 0.72, lbl: 'ERP / C#', col: '#89DFB4' },
+            { x: w * 0.81, y: h * 0.5, lbl: 'CLOUD', col: '#F48E82' },
+          ];
+          [[0, 1], [0, 2], [1, 3], [2, 3]].forEach(([a, b], idx) => {
+            const na = nodes[a], nb = nodes[b];
+            ctx.strokeStyle = 'rgba(244,241,232,0.32)'; ctx.lineWidth = 1.6;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath(); ctx.moveTo(na.x, na.y); ctx.lineTo(nb.x, nb.y); ctx.stroke();
+            ctx.setLineDash([]);
+            const p = (t * 0.42 + idx * 0.25) % 1;
+            ctx.fillStyle = '#F7DC79';
+            ctx.beginPath(); ctx.arc(na.x + (nb.x - na.x) * p, na.y + (nb.y - na.y) * p, 3.5, 0, Math.PI * 2); ctx.fill();
+          });
+          nodes.forEach((n) => {
+            ctx.fillStyle = '#14181A'; ctx.strokeStyle = n.col; ctx.lineWidth = 1.9;
+            ctx.fillRect(n.x - 36, n.y - 17, 72, 34); ctx.strokeRect(n.x - 36, n.y - 17, 72, 34);
+            ctx.fillStyle = n.col; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+            ctx.fillText(n.lbl, n.x, n.y + 4);
+          });
+        }
+
+        // 4) Calm Moving Forex & Crypto Candlesticks (updates gently every 950ms!)
+        if (finObj) {
+          if (now - lastCandleTick > 950) {
+            lastCandleTick = now;
+            const last = candles[candles.length - 1];
+            last.close += (Math.random() - 0.46) * 4.5;
+            last.high = Math.max(last.high, last.close);
+            last.low = Math.min(last.low, last.close);
+            if (Math.random() < 0.28) {
+              const o = last.close;
+              const cVal = o + (Math.random() - 0.45) * 11;
+              candles.shift();
+              candles.push({ open: o, close: cVal, high: Math.max(o, cVal) + 5, low: Math.min(o, cVal) - 5 });
+            }
+            const pb = document.getElementById('livePriceBadge');
+            if (pb) pb.textContent = `XAU/USD ${last.close.toFixed(2)}`;
+          }
+          const { c, ctx } = finObj;
+          const w = c.parentElement.clientWidth, h = c.parentElement.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+          let minV = Infinity, maxV = -Infinity;
+          candles.forEach((cd) => { minV = Math.min(minV, cd.low); maxV = Math.max(maxV, cd.high); });
+          const span = Math.max(10, maxV - minV);
+          const mapY = (v) => h - 18 - ((v - minV) / span) * (h - 34);
+          const step = (w - 34) / candles.length;
+          const cw = Math.max(6, step * 0.56);
+
+          ctx.strokeStyle = 'rgba(244,241,232,0.4)'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(14, 10); ctx.lineTo(14, h - 14); ctx.lineTo(w - 10, h - 14); ctx.stroke();
+
+          candles.forEach((cd, i) => {
+            const x = 22 + i * step;
+            const bull = cd.close >= cd.open;
+            ctx.strokeStyle = bull ? '#89DFB4' : '#F48E82';
+            ctx.fillStyle = bull ? 'rgba(137,223,180,0.42)' : 'rgba(244,142,130,0.42)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(x + cw / 2, mapY(cd.high)); ctx.lineTo(x + cw / 2, mapY(cd.low)); ctx.stroke();
+            const top = Math.min(mapY(cd.open), mapY(cd.close));
+            const bh = Math.max(3, Math.abs(mapY(cd.close) - mapY(cd.open)));
+            ctx.fillRect(x, top, cw, bh); ctx.strokeRect(x, top, cw, bh);
+          });
+          ctx.strokeStyle = '#F7DC79'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          candles.forEach((cd, i) => {
+            const x = 22 + i * step + cw / 2, y = mapY(cd.close) - 5;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 6. CALM HERO TYPEWRITER + LANGUAGE AUTO-DETECTION
+    // =========================================================================
+    let heroTypeTimer = null, pIdx = 0, cIdx = 0, del = false;
+    function restartHeroTypewriter() { clearTimeout(heroTypeTimer); pIdx = 0; cIdx = 0; del = false; tickHero(); }
+    function tickHero() {
+      const el = document.getElementById('heroTypewriter');
+      if (!el) return;
+      const phrases = I18N[currentLang].hero.phrases;
+      const cur = phrases[pIdx % phrases.length];
+      if (!del) {
+        cIdx++; el.textContent = cur.slice(0, cIdx);
+        if (cIdx >= cur.length) { del = true; heroTypeTimer = setTimeout(tickHero, 2600); return; }
+        heroTypeTimer = setTimeout(tickHero, 68);
+      } else {
+        cIdx--; el.textContent = cur.slice(0, cIdx);
+        if (cIdx <= 0) { del = false; pIdx = (pIdx + 1) % phrases.length; heroTypeTimer = setTimeout(tickHero, 420); return; }
+        heroTypeTimer = setTimeout(tickHero, 34);
+      }
+    }
+
+    function setLanguage(lang, manual = false, cc = '') {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      if (manual) safeSet('ideagram_chalk_v4_lang', lang);
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+      document.body.classList.remove('lang-fa', 'lang-ar', 'lang-en');
+      document.body.classList.add('lang-' + lang);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const val = getPath(t, el.getAttribute('data-i18n'));
+        if (typeof val === 'string') el.textContent = val;
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('pill-active', btn.getAttribute('data-lang') === lang);
+      });
+      const geoTag = document.getElementById('geoTag');
+      if (geoTag) geoTag.textContent = cc ? `(${cc})` : '';
+
+      restartHeroTypewriter();
+    }
+
+    async function initLanguage() {
+      const saved = safeGet('ideagram_chalk_v4_lang');
+      if (saved && I18N[saved]) { setLanguage(saved, true); return; }
+      const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'fa').toLowerCase();
+      const browserLang = nav.startsWith('ar') ? 'ar' : (nav.startsWith('fa') ? 'fa' : 'en');
+      setLanguage(browserLang === 'ar' ? 'ar' : 'fa', false);
+
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 2500);
+      try {
+        const res = await fetch('https://get.geojs.io/v1/ip/country.json', { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error('geo');
+        const data = await res.json();
+        const cc = (data.country || '').toUpperCase();
+        if (PERSIAN_COUNTRIES.has(cc) || browserLang === 'fa') setLanguage('fa', false, cc);
+        else if (ARAB_COUNTRIES.has(cc) || browserLang === 'ar') setLanguage('ar', false, cc);
+        else setLanguage('en', false, cc);
+      } catch (e) {
+        clearTimeout(tid);
+        setLanguage(browserLang === 'ar' ? 'ar' : 'fa', false);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('linkTelegram').href = `https://t.me/${SITE_CONFIG.telegramHandle}`;
+      document.getElementById('linkWhatsapp').href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
+      document.getElementById('whatsappDisplay').textContent = SITE_CONFIG.whatsappDisplay;
+      document.getElementById('linkPhone').href = `tel:${SITE_CONFIG.phoneHref}`;
+      document.getElementById('phoneDisplay').textContent = SITE_CONFIG.phoneDisplay;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang'), true));
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        copyText(SITE_CONFIG.email);
+        showToast(I18N[currentLang].toasts.copied);
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fName').value.trim();
+        const contact = document.getElementById('fContact').value.trim();
+        const msg = document.getElementById('fMsg').value.trim();
+        const body = `Name: ${name}\nContact: ${contact}\n\n${msg}`;
+        copyText(body);
+        showToast(I18N[currentLang].form.sent);
+        window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent('Ideagram Inquiry - ' + name)}&body=${encodeURIComponent(body)}`;
+      });
+
+      renderRealChalkboardBg();
+      if (window.lucide) lucide.createIcons();
+      initLanguage();
+      initAllFourCanvases();
+      initChalkAndEraser();
+    });
+  </script>
 </body>
 </html>
